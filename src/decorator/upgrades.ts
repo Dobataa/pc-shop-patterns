@@ -1,7 +1,6 @@
 import type { Computer } from "../model/Computer.ts";
 import { UpgradeDecorator } from "./UpgradeDecorator.ts";
 
-// Concrete decorators: each one only says which component it adds.
 export class ExtraRam extends UpgradeDecorator {
   constructor(computer: Computer) {
     super(computer, { name: "Extra 16GB RAM", price: 70, performance: 12 });
@@ -29,7 +28,6 @@ export class LiquidCooling extends UpgradeDecorator {
 export const upgradeTypes = ["EXTRA_RAM", "BETTER_GPU", "EXTRA_SSD", "LIQUID_COOLING"] as const;
 export type UpgradeType = (typeof upgradeTypes)[number];
 
-// Wraps the computer with the chosen upgrade.
 export function applyUpgrade(computer: Computer, type: UpgradeType): Computer {
   switch (type) {
     case "EXTRA_RAM":

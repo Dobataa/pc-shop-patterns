@@ -4,10 +4,10 @@ import { PcShopFacade } from "../src/facade/PcShopFacade.ts";
 
 test("full scenario: create, upgrade, remove, confirm", () => {
   const shop = new PcShopFacade();
-  const id = shop.createOrder("Ivan", "GAMING_PC"); // 890 EUR
-  shop.addUpgrade(id, "EXTRA_RAM"); // +70
-  shop.addUpgrade(id, "LIQUID_COOLING"); // +120
-  shop.removeLastUpgrade(id); // back to 960
+  const id = shop.createOrder("Ivan", "GAMING_PC");
+  shop.addUpgrade(id, "EXTRA_RAM");
+  shop.addUpgrade(id, "LIQUID_COOLING");
+  shop.removeLastUpgrade(id);
   assert.match(shop.getSummary(id), /Total price: 960 EUR/);
 
   shop.confirmOrder(id);

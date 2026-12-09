@@ -1,7 +1,6 @@
 import type { Computer } from "../model/Computer.ts";
 import { ComputerBuilder } from "./ComputerBuilder.ts";
 
-// Director: knows the recipe for each base configuration.
 export class ConfigurationDirector {
   buildServer(): Computer {
     return new ComputerBuilder("Server")

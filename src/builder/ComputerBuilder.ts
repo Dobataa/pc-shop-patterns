@@ -1,7 +1,6 @@
 import type { Component } from "../model/Component.ts";
 import type { Computer } from "../model/Computer.ts";
 
-// The finished computer. It just holds a list of components and sums them up.
 class BasicComputer implements Computer {
   constructor(private name: string, private components: Component[]) {}
 
@@ -22,7 +21,6 @@ class BasicComputer implements Computer {
   }
 }
 
-// Builder: collects parts step by step, build() checks the required ones.
 export class ComputerBuilder {
   private cpu?: Component;
   private ram?: Component;
@@ -62,7 +60,6 @@ export class ComputerBuilder {
     if (!this.ram) throw new Error("Cannot build: RAM is missing");
     if (!this.storage) throw new Error("Cannot build: storage is missing");
 
-    // GPU and PSU are optional, so we only add them if they were set.
     const parts = [this.cpu, this.ram, this.storage];
     if (this.gpu) parts.push(this.gpu);
     if (this.psu) parts.push(this.psu);

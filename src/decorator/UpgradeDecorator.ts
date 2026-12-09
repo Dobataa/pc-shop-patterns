@@ -1,7 +1,6 @@
 import type { Component } from "../model/Component.ts";
 import type { Computer } from "../model/Computer.ts";
 
-// Decorator base: wraps another Computer and adds one extra component on top.
 export abstract class UpgradeDecorator implements Computer {
   constructor(protected inner: Computer, private extra: Component) {}
 

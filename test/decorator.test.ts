@@ -3,7 +3,7 @@ import assert from "node:assert";
 import { ConfigurationDirector } from "../src/builder/ConfigurationDirector.ts";
 import { applyUpgrade, ExtraRam, LiquidCooling } from "../src/decorator/upgrades.ts";
 
-const officePc = () => new ConfigurationDirector().buildOfficePc(); // 200 EUR, 38 points
+const officePc = () => new ConfigurationDirector().buildOfficePc();
 
 test("one decorator adds its price, performance and component", () => {
   const pc = new ExtraRam(officePc());

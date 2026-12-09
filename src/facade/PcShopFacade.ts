@@ -5,7 +5,6 @@ import type { BaseType, Order } from "../order/Order.ts";
 
 export const baseTypes: BaseType[] = ["SERVER", "OFFICE_PC", "GAMING_PC"];
 
-// Facade: the only class the UI talks to. It hides the builder, decorators and orders.
 export class PcShopFacade {
   private director = new ConfigurationDirector();
   private orders = new Map<number, Order>();
@@ -22,7 +21,6 @@ export class PcShopFacade {
     const base = this.director.buildOfficePc();
     return upgradeTypes.map((type) => {
       const upgraded = applyUpgrade(base, type);
-      // An upgrade's own price/performance = difference to the computer without it.
       return {
         type,
         price: upgraded.getPrice() - base.getPrice(),
@@ -80,15 +78,12 @@ export class PcShopFacade {
     });
   }
 
-  // --- private helpers ---
-
   private buildBase(type: BaseType): Computer {
     if (type === "SERVER") return this.director.buildServer();
     if (type === "OFFICE_PC") return this.director.buildOfficePc();
     return this.director.buildGamingPc();
   }
 
-  // Start from the base computer and wrap it with every upgrade in order.
   private buildComputer(order: Order): Computer {
     let pc = this.buildBase(order.baseType);
     for (const upgrade of order.upgrades) {
@@ -103,7 +98,6 @@ export class PcShopFacade {
     return order;
   }
 
-  // Same as getOrder, but refuses confirmed orders.
   private getDraft(orderId: number): Order {
     const order = this.getOrder(orderId);
     if (order.status === "CONFIRMED") throw new Error(`Order #${orderId} is confirmed and cannot be changed`);

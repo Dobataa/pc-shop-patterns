@@ -15,21 +15,19 @@ const MENU = `
 0. Exit`;
 
 export async function runMenu(): Promise<void> {
-  const shop = new PcShopFacade(); // the UI only knows the facade
+  const shop = new PcShopFacade();
   const rl = createInterface({ input: process.stdin, output: process.stdout });
 
-  // Reads one line at a time (also works when input is piped). At end of input it answers "0" = exit.
   const lines = rl[Symbol.asyncIterator]();
   async function ask(question: string): Promise<string> {
     process.stdout.write(question + " ");
     const next = await lines.next();
     if (next.done) return "0";
-    console.log(next.value); // echo, so piped runs read like a real session
+    console.log(next.value);
     return next.value;
   }
   const askOrderId = async () => Number(await ask("Order id:"));
 
-  // Shows a numbered list and returns the chosen item.
   async function choose<T extends string>(title: string, items: { type: T; label: string }[]): Promise<T> {
     console.log(title);
     items.forEach((item, i) => console.log(`  ${i + 1}. ${item.label}`));
@@ -55,7 +53,6 @@ export async function runMenu(): Promise<void> {
     const option = (await ask("Select:")).trim();
     if (option === "0") break;
 
-    // One try/catch: any error from the facade is shown and the menu continues.
     try {
       if (option === "1") {
         baseItems().forEach((b) => console.log(b.label));
