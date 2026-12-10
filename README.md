@@ -20,4 +20,4 @@ npm run build    # tsc -> dist/
 
 Prices are whole EUR; performance is in points.
 
-Full documentation (Bulgarian, with UML diagrams in Mermaid): [docs/documentation.md](docs/documentation.md)
+Full documentation (Bulgarian, with UML diagrams): [docs/documentation.docx](docs/documentation.docx)
